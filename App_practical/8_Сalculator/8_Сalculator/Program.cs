@@ -1,15 +1,25 @@
+
+using OpenTelemetry.Metrics;
+
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
+// Регистрация MVC
 builder.Services.AddControllersWithViews();
+
+// Настройка OpenTelemetry и Prometheus
+builder.Services.AddOpenTelemetry()
+    .WithMetrics(metrics =>
+    {
+        metrics.AddAspNetCoreInstrumentation();
+        metrics.AddPrometheusExporter();
+    });
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
+// Настройка HTTP-конвейера
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
 
@@ -20,6 +30,10 @@ app.UseRouting();
 
 app.UseAuthorization();
 
+// Маршрут для получения метрик Prometheus
+app.MapPrometheusScrapingEndpoint();
+
+// Основной маршрут калькулятора
 app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Calculator}/{action=Index}/{id?}");
