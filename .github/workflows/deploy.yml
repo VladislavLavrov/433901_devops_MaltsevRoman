@@ -18,7 +18,7 @@ jobs:
           username: ${{ secrets.SERVER_USER }}
           key: ${{ secrets.SERVER_SSH_KEY }}
           script: |
-            cd ~/433901_devops_MaltsevRoman
+            cd /home/student/433901_devops_MaltsevRoman
             git pull origin master
             cd App_home/ChargeOptimization/ChargeOptimization
             docker compose up -d --build
