@@ -1,0 +1,23 @@
+name: ChargeOptimization CI/CD
+
+on:
+  push:
+    branches:
+      - master
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Deploy to учебный сервер
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.SERVER_HOST }}
+          username: ${{ secrets.SERVER_USER }}
+          key: ${{ secrets.SERVER_SSH_KEY }}
+          script: |
+            cd ~/433901_devops_MaltsevRoman
+            git pull origin master
+            cd App_home/ChargeOptimization/ChargeOptimization
+            docker compose up -d --build
