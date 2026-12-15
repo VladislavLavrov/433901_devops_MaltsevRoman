@@ -18,9 +18,8 @@ services:
       retries: 10
 
   app:
-    build:
-      context: .
-      dockerfile: Dockerfile
+    image: ghcr.io/vladislavlavrov/chargeoptimization:latest
+    pull_policy: always
     container_name: chargeoptimization-app
     restart: unless-stopped
     depends_on:
