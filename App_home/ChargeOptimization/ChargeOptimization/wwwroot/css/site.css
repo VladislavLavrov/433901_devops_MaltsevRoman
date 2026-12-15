@@ -1,0 +1,806 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+
+/* =========================================
+   CHARGE OPTIMIZATION - INDUSTRIAL DESIGN
+   ========================================= */
+
+body {
+    background: #eef2f7;
+    color: #17243a;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.charge-page {
+    max-width: 1600px;
+    margin: 0 auto;
+    color: #17243a;
+}
+
+/* HEADER */
+
+.page-header {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 230px;
+    padding: 40px 48px;
+    border-radius: 22px;
+    color: white;
+    background: linear-gradient(120deg, #101d35, #1b3455 65%, #244b6b);
+    box-shadow: 0 15px 35px rgba(16, 29, 53, 0.18);
+}
+
+    .page-header::after {
+        content: "";
+        position: absolute;
+        width: 380px;
+        height: 380px;
+        right: 8%;
+        top: -210px;
+        border: 1px solid rgba(255,255,255,0.1);
+        border-radius: 50%;
+        box-shadow: 0 0 0 35px rgba(255,255,255,0.025), 0 0 0 75px rgba(255,255,255,0.025);
+    }
+
+.header-content {
+    position: relative;
+    z-index: 1;
+}
+
+.header-label {
+    display: inline-block;
+    margin-bottom: 15px;
+    color: #ffb45b;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.page-header h1 {
+    margin: 0 0 12px;
+    color: white;
+    font-size: clamp(28px, 4vw, 43px);
+    font-weight: 750;
+    letter-spacing: -1px;
+}
+
+.page-header p {
+    max-width: 650px;
+    margin-bottom: 20px;
+    color: #c4d0e0;
+    font-size: 15px;
+}
+
+.header-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+    .header-tags span {
+        padding: 7px 11px;
+        border: 1px solid rgba(255,255,255,0.18);
+        border-radius: 7px;
+        color: #e5edf7;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 1px;
+    }
+
+.header-icon {
+    position: relative;
+    z-index: 1;
+    margin-right: 40px;
+    color: #ffad55;
+    font-size: 105px;
+    opacity: 0.9;
+}
+
+/* SECTION HEADINGS */
+
+.charge-page h3 {
+    margin-top: 35px;
+    margin-bottom: 20px;
+    color: #172b49;
+    font-size: 21px;
+    font-weight: 750;
+}
+
+    .charge-page h3::before {
+        content: "";
+        display: inline-block;
+        width: 5px;
+        height: 23px;
+        margin-right: 12px;
+        border-radius: 5px;
+        background: #f39b42;
+        vertical-align: -4px;
+    }
+
+.charge-page h4 {
+    color: #1d3454;
+    font-weight: 700;
+}
+
+.charge-page h5 {
+    color: #243957;
+    font-weight: 700;
+}
+
+/* TABLES */
+
+.charge-page .table-responsive {
+    overflow-x: auto;
+    margin-bottom: 25px;
+    padding: 5px;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    background: white;
+    box-shadow: 0 5px 18px rgba(26, 48, 78, 0.045);
+}
+
+.charge-page table {
+    margin-bottom: 0;
+    font-size: 13px;
+}
+
+.charge-page .table th {
+    padding: 13px 10px;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+.charge-page .table td {
+    padding: 10px;
+    vertical-align: middle;
+}
+
+.charge-page .table-dark th {
+    color: white;
+    background: #1b2d49;
+    border-color: #344763;
+}
+
+.charge-page .table-secondary th {
+    color: #263a58;
+    background: #e9eef5;
+}
+
+.charge-page .table-striped > tbody > tr:nth-of-type(odd) > * {
+    background-color: #f6f8fb;
+}
+
+.charge-page .table tbody tr:hover > * {
+    background-color: #fff5e9;
+}
+
+/* INPUT FIELDS */
+
+.charge-page .form-control {
+    min-width: 75px;
+    padding: 9px 10px;
+    border: 1px solid #d9e1eb;
+    border-radius: 8px;
+    background: #fbfcfe;
+    color: #172b49;
+    font-size: 13px;
+    transition: 0.2s;
+}
+
+    .charge-page .form-control:focus {
+        border-color: #e99a46;
+        background: white;
+        box-shadow: 0 0 0 3px rgba(233, 154, 70, 0.15);
+    }
+
+.charge-page input[type="number"] {
+    text-align: center;
+}
+
+/* BUTTONS */
+
+.charge-page .btn {
+    padding: 12px 22px;
+    border-radius: 9px;
+    font-weight: 700;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+    .charge-page .btn:hover {
+        transform: translateY(-2px);
+    }
+
+.charge-page .btn-primary {
+    border: none;
+    background: linear-gradient(110deg, #e98e36, #f3aa55);
+    color: #17243a;
+    box-shadow: 0 6px 15px rgba(233, 142, 54, 0.22);
+}
+
+    .charge-page .btn-primary:hover {
+        background: linear-gradient(110deg, #d97d27, #e99a46);
+        box-shadow: 0 9px 20px rgba(233, 142, 54, 0.3);
+        color: #17243a;
+    }
+
+.charge-page .btn-outline-secondary {
+    border: 1px solid #c7d1df;
+    color: #30445f;
+}
+
+    .charge-page .btn-outline-secondary:hover {
+        background: #e3eaf3;
+        color: #172b49;
+    }
+
+/* RESULT CARDS */
+
+.charge-page .card {
+    overflow: hidden;
+    border: 1px solid #e1e8f0;
+    border-radius: 15px;
+    background: white;
+    box-shadow: 0 8px 25px rgba(26, 48, 78, 0.06);
+}
+
+.charge-page .card-body {
+    padding: 23px;
+}
+
+.charge-page .alert {
+    padding: 18px 22px;
+    border: none;
+    border-radius: 12px;
+}
+
+.charge-page .alert-success {
+    background: #e6f5ed;
+    color: #17643e;
+}
+
+.charge-page .alert-danger {
+    background: #fff0ef;
+    color: #a52e2e;
+}
+
+.charge-page .alert-info {
+    border-left: 5px solid #e99a46;
+    background: #e8f0fa;
+    color: #1b3455;
+}
+
+    .charge-page .alert-info h2 {
+        margin: 10px 0 0;
+        color: #d77e2e;
+        font-size: 34px;
+        font-weight: 800;
+    }
+
+/* CHARTS */
+
+.charge-page canvas {
+    max-height: 370px;
+}
+
+.charge-page hr {
+    border-color: #d8e0eb;
+    opacity: 1;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+    .page-header {
+        min-height: auto;
+        padding: 30px 22px;
+    }
+
+    .header-icon {
+        display: none;
+    }
+
+    .page-header h1 {
+        font-size: 29px;
+    }
+
+    .charge-page .btn {
+        width: 100%;
+    }
+
+    .charge-page .form-control {
+        min-width: 70px;
+    }
+}
+
+/* Карточки основных показателей */
+.result-kpi {
+    position: relative;
+    height: 100%;
+    min-height: 165px;
+    padding: 22px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    box-shadow: 0 5px 18px rgba(15, 23, 42, 0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+    .result-kpi:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 25px rgba(15, 23, 42, 0.1);
+    }
+
+.kpi-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    margin-bottom: 15px;
+    border-radius: 12px;
+    background: #fff0e5;
+    color: #e87524;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.kpi-label {
+    margin-bottom: 5px;
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.kpi-value {
+    color: #172b4d;
+    font-size: 27px;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.kpi-description {
+    margin-top: 7px;
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+.kpi-success {
+    color: #15966b;
+    font-size: 23px;
+}
+
+/* Контроль химического состава */
+.chemistry-section {
+    padding: 25px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+}
+
+.section-heading {
+    margin-bottom: 22px;
+}
+
+.section-overline {
+    color: #e87524;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.section-heading h3 {
+    margin: 5px 0;
+    color: #172b4d;
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.section-heading p {
+    margin: 0;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.chemistry-card {
+    height: 100%;
+    padding: 20px;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+}
+
+.chemistry-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.chemistry-name {
+    color: #172b4d;
+    font-weight: 700;
+    font-size: 15px;
+}
+
+.chemistry-range {
+    margin-top: 4px;
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+.chemistry-status {
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.status-valid {
+    color: #087f5b;
+    background: #d9f7e9;
+}
+
+.status-invalid {
+    color: #b42318;
+    background: #fee4e2;
+}
+
+.chemistry-value {
+    margin: 18px 0 12px;
+    color: #172b4d;
+    font-size: 29px;
+    font-weight: 800;
+}
+
+    .chemistry-value span {
+        color: #94a3b8;
+        font-size: 15px;
+    }
+
+.chemistry-progress {
+    width: 100%;
+    height: 9px;
+    overflow: hidden;
+    background: #e2e8f0;
+    border-radius: 20px;
+}
+
+.chemistry-progress-fill {
+    height: 100%;
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+.progress-valid {
+    background: #16a36a;
+}
+
+.progress-invalid {
+    background: #dc5555;
+}
+
+.chemistry-scale {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 9px;
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+/* Диаграмма структуры шихты */
+.chart-card {
+    height: 100%;
+    padding: 24px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+    box-shadow: 0 5px 18px rgba(15, 23, 42, 0.04);
+}
+
+.chart-header {
+    margin-bottom: 20px;
+}
+
+    .chart-header h3 {
+        margin: 5px 0;
+        color: #172b4d;
+        font-size: 20px;
+        font-weight: 800;
+    }
+
+    .chart-header p {
+        margin: 0;
+        color: #94a3b8;
+        font-size: 13px;
+    }
+
+.chart-container {
+    position: relative;
+    height: 310px;
+}
+
+.material-legend {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.legend-item,
+.legend-name {
+    display: flex;
+    align-items: center;
+}
+
+.legend-item {
+    justify-content: space-between;
+    gap: 12px;
+    color: #334155;
+    font-size: 13px;
+}
+
+.legend-name {
+    gap: 10px;
+    min-width: 0;
+}
+
+    .legend-name span:last-child {
+        overflow-wrap: anywhere;
+    }
+
+.legend-item strong {
+    flex-shrink: 0;
+    color: #172b4d;
+}
+
+.legend-dot {
+    flex-shrink: 0;
+    width: 11px;
+    height: 11px;
+    border-radius: 4px;
+}
+
+.legend-color-0 {
+    background: #e87524;
+}
+
+.legend-color-1 {
+    background: #243b64;
+}
+
+.legend-color-2 {
+    background: #16a36a;
+}
+
+.legend-color-3 {
+    background: #64748b;
+}
+
+.legend-color-4 {
+    background: #f2b544;
+}
+
+.legend-color-5 {
+    background: #8b5cf6;
+}
+
+.legend-color-6 {
+    background: #0ea5e9;
+}
+
+
+/* Единый стиль кнопок */
+.form-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+/* Основная кнопка расчёта */
+.btn-calculate {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 12px 26px;
+    background: #243b64;
+    color: #ffffff;
+    border: 1px solid #243b64;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(36, 59, 100, 0.15);
+    transition: all 0.2s ease;
+}
+
+    .btn-calculate:hover {
+        background: #e87524;
+        border-color: #e87524;
+        color: #ffffff;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(232, 117, 36, 0.22);
+    }
+
+    .btn-calculate:active {
+        transform: translateY(0);
+    }
+
+    .btn-calculate span {
+        font-size: 17px;
+    }
+
+/* Кнопка сброса */
+.btn-reset {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 12px 24px;
+    background: #ffffff;
+    color: #243b64;
+    border: 1px solid #d8e1ed;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+    .btn-reset:hover {
+        background: #eef3fa;
+        border-color: #243b64;
+        color: #243b64;
+        transform: translateY(-2px);
+    }
+
+    .btn-reset:active {
+        transform: translateY(0);
+    }
+
+    /* Состояние фокуса с клавиатуры */
+    .btn-calculate:focus-visible,
+    .btn-reset:focus-visible {
+        outline: 3px solid rgba(232, 117, 36, 0.35);
+        outline-offset: 3px;
+    }
+
+/* Адаптация под телефон */
+@media (max-width: 576px) {
+    .form-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .btn-calculate,
+    .btn-reset {
+        width: 100%;
+    }
+}
+
+
+/* Карточки ограничений химического состава */
+.limit-card {
+    height: 100%;
+    padding: 20px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+    transition: all 0.2s ease;
+}
+
+    .limit-card:hover {
+        border-color: #cbd5e1;
+        box-shadow: 0 6px 16px rgba(15, 23, 42, 0.07);
+        transform: translateY(-2px);
+    }
+
+.limit-card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.element-symbol {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    background: #fff0e5;
+    color: #e87524;
+    border-radius: 12px;
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.element-name {
+    color: #172b4d;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.element-unit {
+    margin-top: 3px;
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+.limit-inputs {
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+}
+
+.limit-field {
+    flex: 1;
+    min-width: 0;
+}
+
+    .limit-field label {
+        display: block;
+        margin-bottom: 6px;
+        color: #64748b;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .limit-field .form-control {
+        width: 100%;
+        min-width: 0;
+        height: 42px;
+        background: #f8fafc;
+        border: 1px solid #dce4ee;
+        border-radius: 8px;
+        color: #172b4d;
+        font-size: 14px;
+        font-weight: 600;
+        box-shadow: none;
+    }
+
+        .limit-field .form-control:focus {
+            background: #ffffff;
+            border-color: #e87524;
+            box-shadow: 0 0 0 3px rgba(232, 117, 36, 0.12);
+        }
+
+.limit-separator {
+    padding-bottom: 10px;
+    color: #94a3b8;
+    font-size: 18px;
+    font-weight: 700;
+}
+

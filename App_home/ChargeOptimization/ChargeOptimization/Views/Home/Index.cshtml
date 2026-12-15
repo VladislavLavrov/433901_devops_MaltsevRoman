@@ -1,0 +1,918 @@
+﻿@model ChargeOptimization.Models.OptimizationModel
+
+@using System.Text.Json
+@using System.Globalization
+@using ChargeOptimization.Models
+
+@{
+    ViewData["Title"] = "Оптимизация состава шихты";
+
+    var result = ViewBag.Result as OptimizationResult;
+
+    string Number(double value) =>
+        value.ToString("F2", CultureInfo.InvariantCulture);
+}
+
+<div class="charge-page container-fluid px-3 px-lg-5 py-4">
+
+    <!-- Заголовок -->
+    <div class="page-header mb-4">
+        <div class="header-content">
+            <span class="header-label">
+                INDUSTRIAL ENGINEERING / OPTIMIZATION
+            </span>
+
+            <h1>Оптимизация состава шихты</h1>
+
+            <p>
+                Интеллектуальный расчёт многокомпонентной шихты
+                для сталеплавильного производства
+            </p>
+
+            <div class="header-tags">
+                <span>ВАРИАНТ 2</span>
+                <span>LINEAR PROGRAMMING</span>
+                <span>GOOGLE OR-TOOLS</span>
+            </div>
+        </div>
+
+        <div class="header-icon">⚙</div>
+    </div>
+
+
+    <!-- Сообщения об ошибках -->
+    @if (ViewBag.Error != null)
+    {
+        <div class="alert alert-danger mb-4">
+            <strong>Ошибка:</strong> @ViewBag.Error
+        </div>
+    }
+
+    @if (result != null && !result.Success)
+    {
+        <div class="alert alert-warning mb-4">
+            <strong>Решение не найдено.</strong>
+            @result.Message
+        </div>
+    }
+
+
+    <!-- Форма исходных данных -->
+    <div class="section-card mb-4">
+
+        <div class="section-title">
+            <span class="section-number">01</span>
+
+            <div>
+                <h2>Исходные данные</h2>
+                <p>
+                    Характеристики материалов и ограничения их содержания
+                </p>
+            </div>
+        </div>
+
+        <form asp-controller="Home"
+              asp-action="Calculate"
+              method="post">
+
+            @Html.AntiForgeryToken()
+
+            <div class="table-responsive">
+                <table class="table materials-table align-middle">
+
+                    <thead>
+                        <tr>
+                            <th>№</th>
+                            <th>Наименование материала</th>
+                            <th>Si, %</th>
+                            <th>Mn, %</th>
+                            <th>Cr, %</th>
+                            <th>Ni, %</th>
+                            <th>Цена</th>
+                            <th>Мин. доля, %</th>
+                            <th>Макс. доля, %</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @for (int i = 0; i < Model.Materials.Count; i++)
+                        {
+                            <tr>
+                                <td>
+                                    <span class="material-number">
+                                        @(i + 1)
+                                    </span>
+
+                                    <input type="hidden"
+                                           asp-for="Materials[i].Id" />
+                                </td>
+
+                                <td>
+                                    <input asp-for="Materials[i].Name"
+                                           class="form-control material-name" />
+                                </td>
+
+                                <td>
+                                    <input asp-for="Materials[i].Si"
+                                           class="form-control numeric-input" />
+                                </td>
+
+                                <td>
+                                    <input asp-for="Materials[i].Mn"
+                                           class="form-control numeric-input" />
+                                </td>
+
+                                <td>
+                                    <input asp-for="Materials[i].Cr"
+                                           class="form-control numeric-input" />
+                                </td>
+
+                                <td>
+                                    <input asp-for="Materials[i].Ni"
+                                           class="form-control numeric-input" />
+                                </td>
+
+                                <td>
+                                    <input asp-for="Materials[i].Price"
+                                           class="form-control numeric-input" />
+                                </td>
+
+                                <td>
+                                    <input asp-for="Materials[i].MinShare"
+                                           class="form-control numeric-input" />
+                                </td>
+
+                                <td>
+                                    <input asp-for="Materials[i].MaxShare"
+                                           class="form-control numeric-input" />
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+
+                </table>
+            </div>
+
+
+            <!-- Ограничения химического состава -->
+            <!-- Ограничения химического состава -->
+            <div class="subsection-title mt-4">
+                <h3>Ограничения химического состава</h3>
+                <p>
+                    Допустимые пределы содержания химических элементов в шихте
+                </p>
+            </div>
+
+            <div class="row g-3">
+
+                <div class="col-md-6 col-xl-3">
+                    <div class="limit-card">
+                        <div class="limit-card-header">
+                            <span class="element-symbol">Si</span>
+                            <div>
+                                <div class="element-name">Кремний</div>
+                                <div class="element-unit">Содержание, %</div>
+                            </div>
+                        </div>
+
+                        <div class="limit-inputs">
+                            <div class="limit-field">
+                                <label asp-for="SiMin">От</label>
+                                <input asp-for="SiMin" class="form-control" />
+                            </div>
+
+                            <span class="limit-separator">—</span>
+
+                            <div class="limit-field">
+                                <label asp-for="SiMax">До</label>
+                                <input asp-for="SiMax" class="form-control" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-xl-3">
+                    <div class="limit-card">
+                        <div class="limit-card-header">
+                            <span class="element-symbol">Mn</span>
+                            <div>
+                                <div class="element-name">Марганец</div>
+                                <div class="element-unit">Содержание, %</div>
+                            </div>
+                        </div>
+
+                        <div class="limit-inputs">
+                            <div class="limit-field">
+                                <label asp-for="MnMin">От</label>
+                                <input asp-for="MnMin" class="form-control" />
+                            </div>
+
+                            <span class="limit-separator">—</span>
+
+                            <div class="limit-field">
+                                <label asp-for="MnMax">До</label>
+                                <input asp-for="MnMax" class="form-control" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-xl-3">
+                    <div class="limit-card">
+                        <div class="limit-card-header">
+                            <span class="element-symbol">Cr</span>
+                            <div>
+                                <div class="element-name">Хром</div>
+                                <div class="element-unit">Содержание, %</div>
+                            </div>
+                        </div>
+
+                        <div class="limit-inputs">
+                            <div class="limit-field">
+                                <label asp-for="CrMin">От</label>
+                                <input asp-for="CrMin" class="form-control" />
+                            </div>
+
+                            <span class="limit-separator">—</span>
+
+                            <div class="limit-field">
+                                <label asp-for="CrMax">До</label>
+                                <input asp-for="CrMax" class="form-control" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-xl-3">
+                    <div class="limit-card">
+                        <div class="limit-card-header">
+                            <span class="element-symbol">Ni</span>
+                            <div>
+                                <div class="element-name">Никель</div>
+                                <div class="element-unit">Содержание, %</div>
+                            </div>
+                        </div>
+
+                        <div class="limit-inputs">
+                            <div class="limit-field">
+                                <label asp-for="NiMin">От</label>
+                                <input asp-for="NiMin" class="form-control" />
+                            </div>
+
+                            <span class="limit-separator">—</span>
+
+                            <div class="limit-field">
+                                <label asp-for="NiMax">До</label>
+                                <input asp-for="NiMax" class="form-control" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+
+
+            <!-- Кнопки -->
+            <div class="form-actions mt-4">
+
+                <button type="submit" class="btn-calculate">
+                    <span>⚙</span>
+                    Рассчитать оптимальный состав
+                </button>
+
+                <a asp-controller="Home"
+                   asp-action="Index"
+                   class="btn-reset">
+                    Сбросить параметры
+                </a>
+
+            </div>
+
+        </form>
+    </div>
+
+
+    <!-- Результаты оптимизации -->
+    @if (result != null && result.Success)
+    {
+        <div class="section-card mb-4">
+
+            <div class="section-title">
+                <span class="section-number">02</span>
+
+                <div>
+                    <h2>Результаты оптимизации</h2>
+                    <p>
+                        Найден оптимальный состав многокомпонентной шихты
+                    </p>
+                </div>
+            </div>
+
+
+            <!-- Основные показатели -->
+            <div class="row g-3 mb-4">
+
+                <div class="col-md-4">
+                    <div class="result-kpi">
+                        <div class="kpi-icon">₽</div>
+
+                        <div class="kpi-label">
+                            Минимальная стоимость
+                        </div>
+
+                        <div class="kpi-value">
+                            @result.TotalCost.ToString("F4")
+                        </div>
+
+                        <div class="kpi-description">
+                            Условных единиц за тонну
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="result-kpi">
+                        <div class="kpi-icon">⚙</div>
+
+                        <div class="kpi-label">
+                            Используемые компоненты
+                        </div>
+
+                        <div class="kpi-value">
+                            @result.Shares.Count(x => x > 0.0001)
+                        </div>
+
+                        <div class="kpi-description">
+                            Из @Model.Materials.Count материалов
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="result-kpi">
+                        <div class="kpi-icon">✓</div>
+
+                        <div class="kpi-label">
+                            Статус оптимизации
+                        </div>
+
+                        <div class="kpi-value kpi-success">
+                            Найдено
+                        </div>
+
+                        <div class="kpi-description">
+                            Оптимальное решение
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- Таблица оптимальных долей -->
+            <div class="subsection-title">
+                <h3>Оптимальные доли материалов</h3>
+                <p>
+                    Распределение компонентов в расчётной шихте
+                </p>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table result-table align-middle">
+
+                    <thead>
+                        <tr>
+                            <th>№</th>
+                            <th>Материал</th>
+                            <th>Оптимальная доля, %</th>
+                            <th>Стоимость компонента</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @for (int i = 0; i < Model.Materials.Count; i++)
+                        {
+                            var share = result.Shares[i];
+
+                            <tr>
+                                <td>@(i + 1)</td>
+
+                                <td>@Model.Materials[i].Name</td>
+
+                                <td>
+                                    <strong class="share-value">
+                                        @share.ToString("F2")%
+                                    </strong>
+                                </td>
+
+                                <td>
+                                    @((share * Model.Materials[i].Price / 100.0).ToString("F4"))
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+
+                    <tfoot>
+                        <tr>
+                            <th colspan="2">Итого</th>
+
+                            <th>
+                                @result.Shares.Sum().ToString("F2")%
+                            </th>
+
+                            <th>
+                                @result.TotalCost.ToString("F4")
+                            </th>
+                        </tr>
+                    </tfoot>
+
+                </table>
+            </div>
+
+
+            <!-- Химический состав -->
+            <div class="subsection-title mt-4">
+                <h3>Контроль химического состава</h3>
+                <p>
+                    Сравнение расчётных значений с допустимыми ограничениями
+                </p>
+            </div>
+
+            @{
+                var elements = new[]
+                {
+                    new {
+                        Name = "Кремний (Si)",
+                        Value = result.Si,
+                        Min = Model.SiMin,
+                        Max = Model.SiMax
+                    },
+                    new {
+                        Name = "Марганец (Mn)",
+                        Value = result.Mn,
+                        Min = Model.MnMin,
+                        Max = Model.MnMax
+                    },
+                    new {
+                        Name = "Хром (Cr)",
+                        Value = result.Cr,
+                        Min = Model.CrMin,
+                        Max = Model.CrMax
+                    },
+                    new {
+                        Name = "Никель (Ni)",
+                        Value = result.Ni,
+                        Min = Model.NiMin,
+                        Max = Model.NiMax
+                    }
+                };
+            }
+
+            <div class="row g-3">
+
+                @foreach (var element in elements)
+                {
+                    var isValid =
+                        element.Value >= element.Min - 0.0001 &&
+                        element.Value <= element.Max + 0.0001;
+
+                    var range = element.Max - element.Min;
+
+                    var position = range > 0
+                        ? (element.Value - element.Min) / range * 100
+                        : 0;
+
+                    position = Math.Clamp(position, 0, 100);
+
+                    <div class="col-md-6">
+
+                        <div class="chemistry-card">
+
+                            <div class="chemistry-top">
+                                <div>
+                                    <div class="chemistry-name">
+                                        @element.Name
+                                    </div>
+
+                                    <div class="chemistry-range">
+                                        Норма:
+                                        @element.Min.ToString("F2") —
+                                        @element.Max.ToString("F2") %
+                                    </div>
+                                </div>
+
+                                <span class="chemistry-status @(isValid ? "status-valid" : "status-invalid")">
+                                    @(isValid ? "В норме" : "Нарушение")
+                                </span>
+                            </div>
+
+                            <div class="chemistry-value">
+                                @element.Value.ToString("F3")
+                                <span>%</span>
+                            </div>
+
+                            <div class="chemistry-progress">
+                                <div class="chemistry-progress-fill @(isValid ? "progress-valid" : "progress-invalid")"
+                                     style="width: @position.ToString("F2", CultureInfo.InvariantCulture)%">
+                                </div>
+                            </div>
+
+                            <div class="chemistry-scale">
+                                <span>
+                                    Мин.: @element.Min.ToString("F2")
+                                </span>
+
+                                <span>
+                                    Макс.: @element.Max.ToString("F2")
+                                </span>
+                            </div>
+
+                        </div>
+
+                    </div>
+                }
+
+            </div>
+
+
+            <!-- Стоимость -->
+            <div class="cost-summary mt-4">
+                <div>
+                    <div class="cost-label">
+                        Минимальная стоимость одной тонны шихты
+                    </div>
+
+                    <div class="cost-value">
+                        @result.TotalCost.ToString("F4") у.е./т
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- Графическая визуализация -->
+        <div class="section-card mb-4">
+
+            <div class="section-title">
+                <span class="section-number">03</span>
+
+                <div>
+                    <h2>Графическая визуализация результатов</h2>
+                    <p>
+                        Диаграммы оптимального состава и химических элементов
+                    </p>
+                </div>
+            </div>
+
+            <div class="row g-4">
+
+                <!-- Круговая диаграмма -->
+                <div class="col-lg-7">
+
+                    <div class="chart-card">
+
+                        <div class="chart-header">
+                            <span class="section-overline">
+                                CHARGE STRUCTURE
+                            </span>
+
+                            <h3>Распределение материалов</h3>
+
+                            <p>
+                                Доли компонентов в оптимальной шихте
+                            </p>
+                        </div>
+
+                        <div class="chart-container">
+                            <canvas id="materialPieChart"></canvas>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Легенда -->
+                <div class="col-lg-5">
+
+                    <div class="chart-card">
+
+                        <div class="chart-header">
+                            <span class="section-overline">
+                                OPTIMIZATION DATA
+                            </span>
+
+                            <h3>Состав шихты</h3>
+
+                            <p>
+                                Процентное содержание компонентов
+                            </p>
+                        </div>
+
+                        <div class="material-legend">
+
+                            @for (int i = 0; i < Model.Materials.Count; i++)
+                            {
+                                <div class="legend-item">
+
+                                    <div class="legend-name">
+                                        <span class="legend-dot legend-color-@i"></span>
+
+                                        <span>
+                                            @Model.Materials[i].Name
+                                        </span>
+                                    </div>
+
+                                    <strong>
+                                        @result.Shares[i].ToString("F2")%
+                                    </strong>
+
+                                </div>
+                            }
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Диаграмма химического состава -->
+                <div class="col-12">
+
+                    <div class="chart-card">
+
+                        <div class="chart-header">
+                            <span class="section-overline">
+                                CHEMICAL COMPOSITION
+                            </span>
+
+                            <h3>Химический состав шихты</h3>
+
+                            <p>
+                                Сравнение фактического содержания элементов
+                                с минимальными и максимальными требованиями
+                            </p>
+                        </div>
+
+                        <div class="chart-container chart-container-wide">
+                            <canvas id="chemistryChart"></canvas>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Экспорт результатов в Excel -->
+        <div class="mt-4">
+
+            <form asp-controller="Home"
+                  asp-action="ExportExcel"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <!-- Передача исходных данных -->
+                @for (int i = 0; i < Model.Materials.Count; i++)
+                {
+                    <input type="hidden"
+                           name="Materials[@i].Id"
+                           value="@Model.Materials[i].Id" />
+
+                    <input type="hidden"
+                           name="Materials[@i].Name"
+                           value="@Model.Materials[i].Name" />
+
+                    <input type="hidden"
+                           name="Materials[@i].Si"
+                           value="@Model.Materials[i].Si" />
+
+                    <input type="hidden"
+                           name="Materials[@i].Mn"
+                           value="@Model.Materials[i].Mn" />
+
+                    <input type="hidden"
+                           name="Materials[@i].Cr"
+                           value="@Model.Materials[i].Cr" />
+
+                    <input type="hidden"
+                           name="Materials[@i].Ni"
+                           value="@Model.Materials[i].Ni" />
+
+                    <input type="hidden"
+                           name="Materials[@i].Price"
+                           value="@Model.Materials[i].Price" />
+
+                    <input type="hidden"
+                           name="Materials[@i].MinShare"
+                           value="@Model.Materials[i].MinShare" />
+
+                    <input type="hidden"
+                           name="Materials[@i].MaxShare"
+                           value="@Model.Materials[i].MaxShare" />
+                }
+
+                <!-- Передача ограничений -->
+
+                <input type="hidden" name="SiMin" value="@Model.SiMin" />
+                <input type="hidden" name="SiMax" value="@Model.SiMax" />
+
+                <input type="hidden" name="MnMin" value="@Model.MnMin" />
+                <input type="hidden" name="MnMax" value="@Model.MnMax" />
+
+                <input type="hidden" name="CrMin" value="@Model.CrMin" />
+                <input type="hidden" name="CrMax" value="@Model.CrMax" />
+
+                <input type="hidden" name="NiMin" value="@Model.NiMin" />
+                <input type="hidden" name="NiMax" value="@Model.NiMax" />
+
+                <button type="submit" class="btn-calculate">
+                    <span>↓</span>
+                    Экспортировать в Excel
+                </button>
+
+            </form>
+
+        </div>
+    }
+</div>
+
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+@if (result != null && result.Success)
+{
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+
+            // Данные материалов
+            const materialNames = @Html.Raw(
+                                            JsonSerializer.Serialize(Model.Materials.Select(m => m.Name))
+                            );
+
+            const materialShares = @Html.Raw(
+                            JsonSerializer.Serialize(result.Shares)
+                            );
+
+            // Данные химического состава
+            const chemistryNames = ['Si', 'Mn', 'Cr', 'Ni'];
+
+            const actualValues = [
+                        @Number(result.Si),
+                        @Number(result.Mn),
+                        @Number(result.Cr),
+                @Number(result.Ni)
+            ];
+
+            const minValues = [
+                        @Number(Model.SiMin),
+                        @Number(Model.MnMin),
+                        @Number(Model.CrMin),
+                @Number(Model.NiMin)
+            ];
+
+            const maxValues = [
+                        @Number(Model.SiMax),
+                        @Number(Model.MnMax),
+                        @Number(Model.CrMax),
+                @Number(Model.NiMax)
+            ];
+
+            const chartColors = [
+                '#e87524',
+                '#243b64',
+                '#16a36a',
+                '#64748b',
+                '#f2b544',
+                '#8b5cf6',
+                '#0ea5e9'
+            ];
+
+
+            // Круговая диаграмма материалов
+            const pieCanvas = document.getElementById('materialPieChart');
+
+            if (pieCanvas && typeof Chart !== 'undefined') {
+
+                new Chart(pieCanvas, {
+                    type: 'doughnut',
+
+                    data: {
+                        labels: materialNames,
+
+                        datasets: [{
+                            data: materialShares,
+
+                            backgroundColor: chartColors,
+
+                            borderColor: '#ffffff',
+
+                            borderWidth: 3,
+
+                            hoverOffset: 8
+                        }]
+                    },
+
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+
+                        cutout: '58%',
+
+                        plugins: {
+                            legend: {
+                                display: false
+                            },
+
+                            tooltip: {
+                                callbacks: {
+                                    label: function (context) {
+                                        return context.label + ': ' +
+                                            context.parsed.toFixed(2) + '%';
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+
+            }
+
+
+            // Диаграмма химического состава
+            const chemistryCanvas = document.getElementById('chemistryChart');
+
+            if (chemistryCanvas && typeof Chart !== 'undefined') {
+
+                new Chart(chemistryCanvas, {
+                    type: 'bar',
+
+                    data: {
+                        labels: chemistryNames,
+
+                        datasets: [
+                            {
+                                label: 'Фактическое значение',
+
+                                data: actualValues,
+
+                                backgroundColor: '#e87524',
+
+                                borderRadius: 6
+                            },
+                            {
+                                label: 'Минимальное значение',
+
+                                data: minValues,
+
+                                backgroundColor: '#16a36a',
+
+                                borderRadius: 6
+                            },
+                            {
+                                label: 'Максимальное значение',
+
+                                data: maxValues,
+
+                                backgroundColor: '#243b64',
+
+                                borderRadius: 6
+                            }
+                        ]
+                    },
+
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+
+                                title: {
+                                    display: true,
+                                    text: 'Содержание, %'
+                                }
+                            }
+                        },
+
+                        plugins: {
+                            legend: {
+                                position: 'bottom'
+                            }
+                        }
+                    }
+                });
+
+            }
+
+        });
+    </script>
+}
