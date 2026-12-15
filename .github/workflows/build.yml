@@ -5,30 +5,32 @@ on:
   push:
     branches:
       - master
-
   workflow_dispatch:
+
+env:
+  IMAGE_NAME: ghcr.io/vladislavlavrov/chargeoptimization
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
 
     steps:
       - name: Получение исходного кода
         uses: actions/checkout@v4
 
-      - name: Установка .NET 8
-        uses: actions/setup-dotnet@v4
+      - name: Вход в GitHub Container Registry
+        uses: docker/login-action@v3
         with:
-          dotnet-version: '8.0.x'
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Восстановление зависимостей
-        working-directory: App_home/ChargeOptimization/ChargeOptimization
-        run: dotnet restore
-
-      - name: Сборка приложения
-        working-directory: App_home/ChargeOptimization/ChargeOptimization
-        run: dotnet build -c Release --no-restore
-
-      - name: Сборка Docker-образа
-        working-directory: App_home/ChargeOptimization/ChargeOptimization
-        run: docker build -t chargeoptimization:latest .
+      - name: Сборка и публикация Docker-образа
+        uses: docker/build-push-action@v6
+        with:
+          context: App_home/ChargeOptimization/ChargeOptimization
+          push: true
+          tags: ${{ env.IMAGE_NAME }}:latest
